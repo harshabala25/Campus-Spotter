@@ -85,8 +85,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900">
-      <main className="mx-auto w-full max-w-2xl px-4 py-10">
-        <h1 className="text-3xl font-semibold tracking-tight">Campus Spotter</h1>
+      <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Campus Spotter</h1>
         <p className="mt-2 text-zinc-600">
           Study spots shared by students. Newest first.
         </p>
@@ -108,7 +108,7 @@ export default function Home() {
               onChange={(e) => setName(e.target.value)}
               required
               placeholder="e.g. Library 3rd floor"
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-base focus:border-blue-500 focus:outline-none"
             />
           </div>
 
@@ -121,7 +121,7 @@ export default function Home() {
               value={wifiRating}
               onChange={(e) => setWifiRating(e.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base focus:border-blue-500 focus:outline-none"
             >
               <option value="">Choose a rating</option>
               <option value="1">1 - Barely works</option>
@@ -132,12 +132,12 @@ export default function Home() {
             </select>
           </div>
 
-          <label className="flex items-center gap-2 text-sm font-medium">
+          <label className="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium">
             <input
               type="checkbox"
               checked={hasOutlets}
               onChange={(e) => setHasOutlets(e.target.checked)}
-              className="h-4 w-4"
+              className="h-5 w-5"
             />
             Has power outlets
           </label>
@@ -152,7 +152,7 @@ export default function Home() {
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               placeholder="Noise, seating, coffee..."
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-base focus:border-blue-500 focus:outline-none"
             />
           </div>
 
@@ -165,7 +165,7 @@ export default function Home() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-md bg-blue-600 px-4 py-2.5 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Saving..." : "Add spot"}
           </button>
@@ -183,7 +183,7 @@ export default function Home() {
                   setError(null);
                   fetchSpots().then(showResult);
                 }}
-                className="mt-3 rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
+                className="mt-3 rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
               >
                 Try again
               </button>
@@ -203,7 +203,7 @@ export default function Home() {
                   key={spot.id}
                   className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm"
                 >
-                  <h2 className="text-lg font-semibold">{spot.name}</h2>
+                  <h2 className="text-lg font-semibold break-words">{spot.name}</h2>
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                     <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-medium text-blue-700">
                       Wi-Fi {spot.wifi_rating}/5
@@ -219,7 +219,7 @@ export default function Home() {
                     </span>
                   </div>
                   {spot.note && (
-                    <p className="mt-3 text-zinc-700">{spot.note}</p>
+                    <p className="mt-3 break-words whitespace-pre-line text-zinc-700">{spot.note}</p>
                   )}
                   <p className="mt-3 text-xs text-zinc-400">
                     Added {new Date(spot.created_at).toLocaleDateString()}
