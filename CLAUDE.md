@@ -78,7 +78,7 @@ Do these in order, one per prompt. Check a task off only after its "Done when" t
   - Done when: the user confirms both steps and `npm run build` passes.
 - [x] **Task 3: GET API.** Add the `GET` handler in `app/api/spots/route.ts`, with `export const dynamic = 'force-dynamic'`.
   - Done when: visiting `/api/spots` returns a JSON array, newest first.
-- [ ] **Task 4: POST API.** Add the `POST` handler with validation, returning the new row.
+- [x] **Task 4: POST API.** Add the `POST` handler with validation, returning the new row.
   - Done when: a valid request saves a spot, and a blank name or a rating of 0, 6 or 2.5 returns a 400 with a clear message.
 - [ ] **Task 5: Spot feed.** Build the list in `app/page.tsx` with loading, empty and error states.
   - Done when: saved spots appear, and each state displays correctly.
