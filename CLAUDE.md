@@ -82,7 +82,7 @@ Do these in order, one per prompt. Check a task off only after its "Done when" t
   - Done when: a valid request saves a spot, and a blank name or a rating of 0, 6 or 2.5 returns a 400 with a clear message.
 - [x] **Task 5: Spot feed.** Build the list in `app/page.tsx` with loading, empty and error states.
   - Done when: saved spots appear, and each state displays correctly.
-- [ ] **Task 6: Add-spot form.** Add the form to `app/page.tsx` with submit and error handling.
+- [x] **Task 6: Add-spot form.** Add the form to `app/page.tsx` with submit and error handling.
   - Done when: a new spot appears at the top without a reload, the form resets, and a failed submit shows an error.
 - [ ] **Task 7: Polish and check.** Make the page work well on phones and review it against this file.
   - Done when: `npm run build` passes and nothing from "Do Not Build" exists.
